@@ -4,4 +4,6 @@ accelerate
 pillow
 pandas
 numpy
+pyarrow
+huggingface_hub
 opencv-python
