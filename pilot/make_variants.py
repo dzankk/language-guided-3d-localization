@@ -34,8 +34,18 @@ EKAV_WORDS = {
     "pored": "pored", "ispred": "ispred", "iza": "iza",
     "sredini": "sredini", "mjesto": "mesto", "mjestu": "mestu",
     "vrijeme": "vreme", "lijepa": "lepa", "lijepi": "lepi",
+    "bijeloj": "beloj", "bijelom": "belom", "donijeti": "doneti", "donijet": "donet",
+    "htjela": "htela", "htio": "hteo", "htjeli": "hteli",
+    "kliješta": "klešta", "kliještima": "kleštima", "ljepilo": "lepilo", "ljepila": "lepila",
+    "ljepljiva": "lepljiva", "ljepljivu": "lepljivu", "ljepljive": "lepljive",
+    "toplomjer": "toplomer", "toplomjera": "toplomera",
     "cijev": "cev", "nije": "nije", "prije": "pre", "dvije": "dve", "gdje": "gde", "uvijek": "uvek",
 }
+
+
+# words with "je" that are NOT jat (stay the same in ekavian); unknown "je" words get flagged
+NOT_JAT = {"je", "gdje", "donje", "gornje", "srednje", "ispiranje", "sklapanje", "umivanje",
+           "nije", "moje", "tvoje", "svoje", "koje", "njegov", "jest"}
 
 
 def to_cyrillic(text: str) -> str:
@@ -53,7 +63,7 @@ def to_ekavian(text: str):
         if low in EKAV_WORDS:
             rep = EKAV_WORDS[low]
             out.append(rep.capitalize() if token[:1].isupper() else rep)
-        elif "ije" in low:
+        elif "ije" in low or re.search(r"[bcdfghklmnprstvzčćšžđ]je", low) and low not in NOT_JAT:
             # Unknown word with "ije": could be jat (bijel-) or a case ending (kutije).
             # Keep it unchanged and flag the row for a manual check.
             out.append(token)
