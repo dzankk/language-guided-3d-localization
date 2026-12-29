@@ -7,7 +7,7 @@ import pandas as pd
 
 path = sys.argv[1] if len(sys.argv) > 1 else "sim_results.csv"
 d = pd.read_csv(path)
-COND = [c for c in ["en", "bs", "bs_nodiac", "bs_ekav", "bs_cyrl", "fix_hint", "fix_restore"] if c in set(d.condition)]
+COND = [c for c in ["en", "bs", "bs_nodiac", "bs_ekav", "bs_cyrl", "fix_hint", "fix_restore", "fix_redi"] if c in set(d.condition)]
 rng = np.random.default_rng(0)
 
 for model, m in d.groupby("model"):
