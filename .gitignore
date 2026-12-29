@@ -221,3 +221,38 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Model weights and checkpoints (too large for GitHub)
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.ckpt
+checkpoints/
+models/weights/
+
+# Recordings and large data
+*.bag
+*.mcap
+recordings/
+data/raw/
+
+# Generated outputs (keep final plots in results/ if small)
+outputs/
+*.npy
+*.npz
+
+# Environments and secrets
+.venv/
+venv/
+.env
+*.key
+
+# Notebooks and editors
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
