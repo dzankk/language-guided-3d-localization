@@ -123,18 +123,33 @@ def main():
     ap.add_argument("--oracle", action="store_true", help="use true boxes instead of a model")
     ap.add_argument("--out", default="sim_results.csv")
     ap.add_argument("--tol_cm", type=float, default=3.0)
+    ap.add_argument("--redi", default=None,
+                    help="path to a REDI lexicon (e.g. ~/redi/wikitweetweb.hr.tm): adds the fix_redi condition")
     ap.add_argument("--fixes", action="store_true",
                     help="add fix_hint and fix_restore conditions for the no-diacritics commands")
     args = ap.parse_args()
 
     name = "oracle" if args.oracle else args.model
     vlm = None if args.oracle else Qwen(args.model)
+    redi = None
+    if args.redi:
+        from redi3 import Redi
+        redi = Redi(args.redi)
     rng = np.random.default_rng(0)
     fields = ["scene", "target", "condition", "command", "model", "raw", "x1", "y1", "x2", "y2",
               "hit_id", "grounded", "err_cm", "success", "seconds", "restored_exact"]
     done = set()
     if os.path.exists(args.out):
-        done = {(r["scene"], r["target"], r["condition"], r["model"]) for r in csv.DictReader(open(args.out))}
+        old_rows = list(csv.DictReader(open(args.out, encoding="utf-8")))
+        done = {(r["scene"], r["target"], r["condition"], r["model"]) for r in old_rows}
+        # An older file may lack newer columns: rewrite it with the current header before appending.
+        with open(args.out, newline="", encoding="utf-8") as fh:
+            header = next(csv.reader(fh), [])
+        if header != fields:
+            with open(args.out, "w", newline="", encoding="utf-8") as fh:
+                wr = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
+                wr.writeheader()
+                wr.writerows(old_rows)
     f = open(args.out, "a", newline="", encoding="utf-8")
     w = csv.DictWriter(f, fieldnames=fields)
     if not done:
@@ -147,14 +162,19 @@ def main():
         for o, cmds in make_commands(meta, rng):
             if args.fixes:
                 cmds = dict(cmds, fix_hint=cmds["bs_nodiac"], fix_restore=cmds["bs_nodiac"])
+            if redi:
+                cmds = dict(cmds, fix_redi=cmds["bs_nodiac"])
             for cond, cmd in cmds.items():
                 key = (os.path.basename(d), o["name"], cond, name)
                 if key in done:
                     continue
                 t0 = time.time()
                 extra = {}
-                if cond == "fix_restore":
-                    restored = cmds["bs"] if args.oracle else vlm.restore(cmd)
+                if cond in ("fix_restore", "fix_redi"):
+                    if cond == "fix_redi":
+                        restored = redi.restore(cmd)
+                    else:
+                        restored = cmds["bs"] if args.oracle else vlm.restore(cmd)
                     extra["restored_exact"] = int(restored.strip().lower() == cmds["bs"].lower())
                     cmd = restored
                 box, raw = ((o["box"], "") if args.oracle
@@ -186,15 +206,16 @@ def summarize(path):
     for model, m in d.groupby("model"):
         print(f"\nModel: {model}  ({len(m[m.condition == 'en'])} commands, {m.scene.nunique()} scenes)")
         print(f"{'condition':10s} {'grounding':>9s} {'3D success':>10s} {'median err (grounded)':>22s}")
-        for cond in ["en", "bs", "bs_nodiac", "bs_ekav", "bs_cyrl", "fix_hint", "fix_restore"]:
+        for cond in ["en", "bs", "bs_nodiac", "bs_ekav", "bs_cyrl", "fix_hint", "fix_restore", "fix_redi"]:
             c = m[m.condition == cond]
             if len(c):
                 g = c[c.grounded == 1]
                 print(f"{cond:11s} {c.grounded.mean():9.0%} {c.success.mean():10.0%} "
                       f"{g.err_cm.median() if len(g) else float('nan'):19.1f} cm")
-        r = m[m.condition == "fix_restore"]
-        if len(r) and "restored_exact" in r:
-            print(f"diacritics restored exactly in {r.restored_exact.mean():.0%} of commands")
+        for fx in ["fix_restore", "fix_redi"]:
+            r = m[m.condition == fx]
+            if len(r) and "restored_exact" in r:
+                print(f"{fx}: diacritics restored exactly in {r.restored_exact.mean():.0%} of commands")
 
 
 if __name__ == "__main__":
