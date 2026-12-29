@@ -1,0 +1,7 @@
+torch
+transformers>=4.49
+accelerate
+pillow
+pandas
+numpy
+opencv-python
