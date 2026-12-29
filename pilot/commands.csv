@@ -1,0 +1,101 @@
+id,image,target,en,bs,scene,category,has_distractor
+testB_000137,testB_0000027.png,testB_000137,I hope to pick up the blue umbrella,htjela bih uzeti plavi kišobran,chair,umbrella,0
+testB_000148,testB_0000029.png,testB_000148,please give me the black wire cutter,"daj mi, molim te, crna kliješta za žicu",chair,wire cutter,0
+testB_000212,testB_0000042.png,testB_000212,bring me the wire cutter,donesi mi kliješta za žicu,chair,wire cutter,0
+testB_000215,testB_0000043.png,testB_000215,please fetch me the folding umbrella,molim te donesi mi sklopivi kišobran,chair,umbrella,0
+testB_000243,testB_0000048.png,testB_000243,will you please hand me the adhesive tape,možeš li mi dodati selotejp,chair,adhesive tape,0
+testB_000302,testB_0000060.png,testB_000302,pass me the umbrella,dodaj mi kišobran,chair,umbrella,1
+testB_000386,testB_0000077.png,testB_000386,would you please give me the umbrella at the top,možeš li mi dati kišobran odozgo,chair,umbrella,1
+testB_000434,testB_0000086.png,testB_000434,pass me the folding umbrella,dodaj mi sklopivi kišobran,chair,umbrella,1
+testB_000480,testB_0000096.png,testB_000480,will you please fetch me the grey umbrella,možeš li mi donijeti sivi kišobran,chair,umbrella,1
+testB_000482,testB_0000096.png,testB_000482,I need the wide adhesive tape,treba mi široka ljepljiva traka,chair,adhesive tape,0
+testB_000490,testB_0000098.png,testB_000490,I hope to get the umbrella at the top,htjela bih onaj kišobran gore,chair,umbrella,1
+testB_000597,testB_0000119.png,testB_000597,will you please give me the yellow glue stick,možeš li mi dati žuto ljepilo u stiku,chair,glue,0
+testB_000641,testB_0000128.png,testB_000641,where is the adhesive tape,gdje je selotejp,chair,adhesive tape,0
+testB_000655,testB_0000131.png,testB_000655,I want to pick up the glue stick,hoću uzeti ljepilo u stiku,chair,glue,0
+testB_000707,testB_0000141.png,testB_000707,could you find the orange at the top,možeš li naći narandžu gore,chair,orange,1
+testB_000785,testB_0000157.png,testB_000785,I would like to grasp the yellow tennis,htjela bih uhvatiti žutu tenisku lopticu,chair,tennis,0
+testB_000836,testB_0000167.png,testB_000836,bring me the wide adhesive tape,donesi mi široki selotejp,chair,adhesive tape,0
+testB_000842,testB_0000168.png,testB_000842,would you please bring me the glue stick,molim te donesi mi ljepilo u stiku,chair,glue,0
+testB_000850,testB_0000170.png,testB_000850,I want to grab the yellow glue stick,hoću uzeti žuto ljepilo,chair,glue,0
+testB_000880,testB_0000176.png,testB_000880,I want to pick up the dinosaur,hoću uzeti dinosaurusa,chair,dinosaur,0
+testB_001070,testB_0000214.png,testB_001070,get the tennis,uzmi tenisku lopticu,chair,tennis,0
+testB_001098,testB_0000219.png,testB_001098,I need to pick up the marker,trebam uzeti flomaster,chair,marker,0
+testB_001113,testB_0000222.png,testB_001113,would you bring me the blue cone,bi li mi donio plavi čunj,chair,cone,1
+testB_001145,testB_0000229.png,testB_001145,pass me the folding umbrella,dodaj mi kišobran na sklapanje,chair,umbrella,0
+testB_001168,testB_0000233.png,testB_001168,can you fetch me the blue cone,možeš li mi donijeti plavi čunj,chair,cone,1
+testB_001172,testB_0000234.png,testB_001172,could you give me the grey folding umbrella,možeš li mi dati sivi sklopivi kišobran,chair,umbrella,0
+testB_001266,testB_0000253.png,testB_001266,I want to grasp the tennis,hoću uhvatiti tenisku lopticu,chair,tennis,0
+testB_001280,testB_0000256.png,testB_001280,would you fetch me the rubik's cube,bi li mi donio rubikovu kocku,chair,rubik,0
+testB_001584,testB_0000316.png,testB_001584,will you please hand me the vitamins in purple bottle on the middle shelf near the left,"dodaj mi, molim te, vitamine u ljubičastoj bočici na srednjoj polici, bliže lijevoj strani",shelf,vitamin bottle,1
+testB_001708,testB_0000341.png,testB_001708,I want to get the white cylindrical vitamin bottle at the top,hoću onu bijelu okruglu bočicu vitamina gore,shelf,vitamin bottle,1
+testB_001801,testB_0000360.png,testB_001801,would you please fetch me the coconut juice in a black and yellow square box on the middle shelf near the right,"možeš li mi donijeti kokosov sok u crno-žutoj četvrtastoj kutiji, na srednjoj polici bliže desnoj strani",shelf,juice,1
+testB_001814,testB_0000362.png,testB_001814,grab the purple vitamin bottle at the bottom,uzmi ljubičastu bočicu vitamina dole,shelf,vitamin bottle,1
+testB_001848,testB_0000369.png,testB_001848,please fetch me the vitamins in white cylindrical bottle on the top shelf,molim te donesi mi vitamine u bijeloj okrugloj bočici s gornje police,shelf,vitamin bottle,1
+testB_001876,testB_0000376.png,testB_001876,I hope to grasp the red square bag of biscuit on the middle shelf,htjela bih uzeti crvenu četvrtastu kesicu keksa sa srednje police,shelf,biscuit bag,1
+testB_001904,testB_0000383.png,testB_001904,would you please fetch me the red square bag containing biscuit on the middle shelf,možeš li mi donijeti crvenu četvrtastu kesu s keksom što je na srednjoj polici,shelf,biscuit bag,1
+testB_001912,testB_0000385.png,testB_001912,could you fetch me the red square bag of biscuit on the middle shelf,možeš li mi dodati crvenu kvadratnu kesicu keksa sa srednje police,shelf,biscuit bag,1
+testB_001926,testB_0000388.png,testB_001926,I would like to grab the green square bag containing biscuit on the bottom shelf,htjela bih uzeti zelenu četvrtastu kesicu s keksom s donje police,shelf,biscuit bag,1
+testB_002090,testB_0000428.png,testB_002090,hand me the yellow square bag of biscuit at the bottom,dodaj mi žutu četvrtastu kesicu keksa dole,shelf,biscuit bag,1
+testB_002166,testB_0000443.png,testB_002166,grab the green bag which contain biscuit at the bottom,uzmi onu zelenu kesu u kojoj je keks dole,shelf,biscuit bag,1
+testB_002167,testB_0000443.png,testB_002167,I hope to grab the red square bag containing biscuit on the middle shelf,htjela bih uzeti crvenu četvrtastu kesicu s keksom sa srednje police,shelf,biscuit bag,1
+testB_002213,testB_0000453.png,testB_002213,bring me the cylinder on the top shelf,donesi mi valjak s gornje police,shelf,cylinder,0
+testB_002230,testB_0000456.png,testB_002230,fetch me the yellow biscuit bag at the bottom,donesi mi žutu kesicu keksa odozdo,shelf,biscuit bag,1
+testB_002272,testB_0000464.png,testB_002272,can you give me the red square bag of biscuit at the bottom,možeš li mi dati crvenu četvrtastu kesicu keksa dole,shelf,biscuit bag,1
+testB_002281,testB_0000466.png,testB_002281,give me the green square bag containing biscuit on the middle shelf,daj mi zelenu četvrtastu kesicu s keksom sa srednje police,shelf,biscuit bag,1
+testB_002391,testB_0000488.png,testB_002391,will you please fetch me the yellow screwdriver at the top,"donesi mi, molim te, žuti šrafciger gore",table,screwdriver,1
+testB_002415,testB_0000493.png,testB_002415,I would like to grasp the screwdriver on the right,htjela bih uzeti šrafciger desno,table,screwdriver,1
+testB_002420,testB_0000494.png,testB_002420,I need to grab the yellow screwdriver at the bottom,trebam uzeti žuti odvijač dole,table,screwdriver,1
+testB_002510,testB_0000512.png,testB_002510,could you please hand me the clinical thermometer,možeš li mi dodati toplomjer,table,electronic thermometer,0
+testB_002560,testB_0000522.png,testB_002560,I need the white conical bottled facial JVR cleanser,treba mi JVR gel za umivanje lica u bijeloj bočici u obliku kupe,table,facial cleanser,0
+testB_002566,testB_0000523.png,testB_002566,I want to pick up the screwdriver at the bottom,hoću uzeti šrafciger dole,table,screwdriver,1
+testB_002579,testB_0000526.png,testB_002579,fetch me the square shaped yellowish soap,donesi mi četvrtasti žućkasti sapun,table,soap,0
+testB_002769,testB_0000564.png,testB_002769,please give me the symmetrical scissor,molim te daj mi simetrične makaze,table,scissor,0
+testB_002777,testB_0000565.png,testB_002777,can you give me the red symmetrical scissor,možeš li mi dati crvene simetrične makaze,table,scissor,0
+testB_002780,testB_0000566.png,testB_002780,I need the symmetrical scissor,trebaju mi simetrične makaze,table,scissor,0
+testB_002916,testB_0000593.png,testB_002916,would you please bring me the coca cola can at the bottom,možeš li mi donijeti limenku koka-kole dole,table,cola,1
+testB_002941,testB_0000598.png,testB_002941,could you please fetch me the small blue cuboid box,možeš li mi donijeti malu plavu kutijicu,table,toothpaste box,1
+testB_002969,testB_0000604.png,testB_002969,please pass me the big toy lion on the right,molim te dodaj mi velikog lava igračku desno,table,lion,1
+testB_002985,testB_0000607.png,testB_002985,will you please give me the small cylinder,hoćeš li mi dati mali valjak,table,cylinder,0
+testB_003187,testB_0000647.png,testB_003187,give me the green dinosaur model,daj mi zelenog dinosaurusa,sofa,dinosaur,0
+testB_003217,testB_0000653.png,testB_003217,I need the dinosaur model,treba mi figurica dinosaurusa,sofa,dinosaur,0
+testB_003257,testB_0000661.png,testB_003257,can you find the rubik's cube,možeš li naći rubikovu kocku,sofa,rubik,0
+testB_003264,testB_0000663.png,testB_003264,I need the teddy bear in shirt,treba mi meda u majici,sofa,teddy bear,0
+testB_003299,testB_0000670.png,testB_003299,I want to grab the Nestle canned coffee,hoću uzeti Nestle kafu u limenci,sofa,coffee,0
+testB_003378,testB_0000686.png,testB_003378,could you give me the tennis ball,možeš li mi dati tenisku lopticu,sofa,tennis,0
+testB_003384,testB_0000687.png,testB_003384,please hand me the blue cone,molim te dodaj mi plavi čunj,sofa,cone,1
+testB_003448,testB_0000700.png,testB_003448,could you hand me the red cone,možeš li mi dodati crveni čunj,sofa,cone,1
+testB_003459,testB_0000702.png,testB_003459,please bring me the red cone,molim te donesi mi crveni čunj,sofa,cone,1
+testB_003484,testB_0000707.png,testB_003484,I hope to pick up the blue cone,htjela bih uzeti plavi čunj,sofa,cone,1
+testB_003561,testB_0000722.png,testB_003561,I want to grasp the red cone,hoću uhvatiti crveni čunj,sofa,cone,1
+testB_003627,testB_0000736.png,testB_003627,I would like to grasp the ankylosaurus model,htjela bih uzeti figuricu ankilosaurusa,sofa,dinosaur,0
+testB_003725,testB_0000755.png,testB_003725,will you please give me the grey folding umbrella,"daj mi, molim te, sivi kišobran na sklapanje",sofa,umbrella,0
+testB_003779,testB_0000766.png,testB_003779,can you fetch me the dinosaur,možeš li mi donijeti dinosaurusa,sofa,dinosaur,0
+testB_003866,testB_0000784.png,testB_003866,would you please hand me the yellow cone,možeš li mi dodati žuti čunj,table,cone,0
+testB_003870,testB_0000784.png,testB_003870,I want to grab the rubik's cube,hoću uzeti rubikovu kocku,table,rubik,0
+testB_003987,testB_0000808.png,testB_003987,could you please fetch me the mints,možeš li mi donijeti bombone od mente,table,mint,0
+testB_003995,testB_0000809.png,testB_003995,grasp the mints,uzmi bombone od mente,table,mint,0
+testB_004040,testB_0000818.png,testB_004040,I want to grasp the mint candy jar,hoću uzeti kutijicu s bombonama od mente,table,mint,0
+testB_004141,testB_0000839.png,testB_004141,will you please bring me the orange on the right,"donesi mi, molim te, narandžu desno",table,orange,1
+testB_004194,testB_0000849.png,testB_004194,I need to pick up the orange on the right,trebam uzeti narandžu što je desno,table,orange,1
+testB_004209,testB_0000852.png,testB_004209,I would like to pick up the rubik's cube,htjela bih uzeti rubikovu kocku,table,rubik,0
+testB_004242,testB_0000859.png,testB_004242,fetch me the teddy bear in white shirt on the left,donesi mi medu u bijeloj majici lijevo,table,teddy bear,1
+testB_004291,testB_0000869.png,testB_004291,could you hand me the orange on the right,možeš li mi dodati narandžu s desne strane,table,orange,1
+testB_004384,testB_0000887.png,testB_004384,I need to pick up the dinosaur model,trebam uzeti figuricu dinosaurusa,table,dinosaur,1
+testB_004389,testB_0000888.png,testB_004389,I want to grab the teddy bear in shirt on the left,hoću uzeti medu u majici s lijeve strane,table,teddy bear,1
+testB_004433,testB_0000897.png,testB_004433,can you hand me the blue cone,možeš li mi dodati plavi čunj,table,cone,1
+testB_004437,testB_0000898.png,testB_004437,bring me the brown teddy bear in shirt on the right,donesi mi smeđeg medu u majici desno,table,teddy bear,1
+testB_004529,testB_0000916.png,testB_004529,would you give me the green dinosaur,bi li mi dao zelenog dinosaurusa,table,dinosaur,1
+testB_004555,testB_0000922.png,testB_004555,I want to pick up the green dinosaur model,hoću uzeti zelenu figuricu dinosaurusa,table,dinosaur,1
+testB_004617,testB_0000934.png,testB_004617,can you give me the white electric toothbrush,možeš li mi dati bijelu električnu četkicu za zube,wash table,toothbrush,1
+testB_004621,testB_0000935.png,testB_004621,could you pass me the large bottled laundry detergent,možeš li mi dodati veliku flašu deterdženta za veš,wash table,detergent,0
+testB_004675,testB_0000946.png,testB_004675,please pass me the black electric toothbrush,molim te dodaj mi crnu električnu četkicu za zube,wash table,toothbrush,1
+testB_004679,testB_0000946.png,testB_004679,I would like to get the large bottled laundry detergent,htjela bih uzeti veliki deterdžent za veš,wash table,detergent,0
+testB_004695,testB_0000950.png,testB_004695,get the white electric toothbrush,uzmi bijelu električnu četkicu,wash table,toothbrush,1
+testB_004733,testB_0000957.png,testB_004733,fetch the white and green bottled mouthwash,donesi bijelo-zelenu flašicu vodice za ispiranje usta,wash table,mouthwash,0
+testB_004745,testB_0000960.png,testB_004745,I need to pick up the white electric toothbrush,trebam uzeti bijelu električnu četkicu za zube,wash table,toothbrush,1
+testB_004787,testB_0000968.png,testB_004787,I need to grasp the white electric toothbrush,moram uzeti bijelu električnu četkicu za zube,wash table,toothbrush,1
+testB_004925,testB_0000999.png,testB_004925,please hand me the toy cow,molim te dodaj mi kravicu igračku,drawer,cow,0
+testB_005060,testB_0001031.png,testB_005060,hand me the wired mouse,dodaj mi miš sa kablom,drawer,mouse,0
+testB_005160,testB_0001051.png,testB_005160,I hope to get the wired mouse,htjela bih uzeti žičani miš,drawer,mouse,0
+testB_005176,testB_0001054.png,testB_005176,pick up the white electronic thermometer,uzmi bijeli digitalni toplomjer,drawer,electronic thermometer,0
