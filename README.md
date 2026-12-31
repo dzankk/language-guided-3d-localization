@@ -1,44 +1,73 @@
-# Language-guided object recognition and 3D localization for robotic manipulation (EN + BCMS)
+# Language-guided object recognition and 3D localization in Bosnian, Croatian and Serbian
 
-Seminar project, Robotics Fundamentals, Faculty of Electrical Engineering, University of Sarajevo (2026/27).
+Seminar project for Robotics Fundamentals at the Faculty of Electrical Engineering, University of Sarajevo (2026/27).
 
-A robot gets a text command ("give me the red cup" / "daj mi crvenu šolju"), a vision-language model
-finds the object in the camera image, and depth turns the 2D box into a 3D position the robot can grasp.
-The project measures how well this works in English and in Bosnian, including the ways people actually
-write Bosnian: without diacritics, in Cyrillic, and in the ekavian variant.
+A robot gets a description of an object, for example "the red cup on the left" or "crvena šolja lijevo".
+A vision-language model (Qwen2.5-VL) finds the object in the camera image, and the depth image turns the
+2D box into a 3D position that a gripper could go to.
 
-## Repository
-| Folder | What it does |
+I want to know how well this works for people in Bosnia and Herzegovina. That means the three standard
+languages used here (Bosnian, Croatian and Serbian, all ijekavian), Serbian in Cyrillic as well as Latin,
+and text typed without diacritics (č, ć, š, ž, đ), which is how many people write on phones.
+I also test whether restoring the diacritics automatically with REDI (Ljubešić et al., 2016) closes the gap.
+
+## What is in the repository
+
+- `pilot/`: a first test on real RGB-D images from RoboRefIt (100 commands, Qwen2.5-VL 7B and 3B).
+- `sim/`: PyBullet table scenes with a camera like the RealSense D435i, the full path from text to box
+  to 3D position, and the confirmation study.
+- `ocid/`: the main benchmark, made by translating the OCID-Ref test set into Bosnian, Croatian and
+  Serbian, and the scripts that run and score it on the real OCID images.
+- `results/`: the raw outputs of every run (CSV).
+
+## Results so far
+
+Pilot on real images (RoboRefIt). In both model sizes, removing the diacritics cost about 10 points
+compared with Bosnian written correctly (7B: 75 to 65 %, 3B: 58 to 48 %). Commands that have no letters
+with diacritics did not change, which suggests the loss really comes from the missing letters.
+
+Confirmation study in simulation (new scenes, seed 1, 350 commands, Qwen2.5-VL 7B). I wrote the
+hypotheses and the analysis down before running it. All five were supported (paired bootstrap,
+Holm-corrected, p < 0.001 for each):
+
+| Comparison | Difference in grounding accuracy |
 | --- | --- |
-| `pilot/` | Grounding on real RGB-D robot scenes ([RoboRefIt](https://huggingface.co/datasets/luyh20/RoboRefIt), testB): 100 commands x 5 spelling conditions, Qwen2.5-VL 7B and 3B |
-| `sim/` | PyBullet tabletop scenes with a RealSense-like camera; command -> box -> depth -> 3D position; two fixes for missing diacritics |
-| `results/` | Raw outputs of the runs (CSV) |
+| Bosnian without diacritics vs. Bosnian | -6.3 points |
+| Croatian without diacritics vs. Croatian | -7.7 points |
+| Bosnian without diacritics, restored with REDI | +6.3 points (back to the level with diacritics) |
+| Croatian without diacritics, restored with REDI | +7.7 points (back to the level with diacritics) |
+| Serbian in Cyrillic vs. Bosnian (same words) | -9.4 points |
 
-## First results (December 2026, exploratory)
-- Real images (Qwen2.5-VL-7B / 3B): removing diacritics costs about 10 points relative to Bosnian with
-  diacritics in both models; commands without any diacritics are unaffected (control).
-- Simulation (7B, 349 commands, 100 scenes): Bosnian -4.6 points vs English, no diacritics -6.6 and
-  Cyrillic -6.0 vs Bosnian; the loss sits on words whose spelling depends on diacritics.
-- When the right object is found, the 3D centre is within 0.3 cm (median).
+Two things to keep in mind. The REDI result depends on the diacritic result, so they are not independent
+findings. And in the real-image pilot the Cyrillic condition did not drop, so the Cyrillic gap still has
+to be confirmed on real images. That is what the OCID benchmark is for.
 
-These are pilot results; the confirmatory study uses new scenes, more varied commands and more models.
+## Running it
 
-## Reproduce
+The simulation confirmation study:
 ```
-cd pilot && pip install -r requirements.txt
-hf download luyh20/RoboRefIt --repo-type dataset --include "data/testB-*" --local-dir ~/RoboRefIt
-python prepare_roborefit.py --data ~/RoboRefIt/data --n 100
-python make_variants.py && python run_pilot.py --model Qwen/Qwen2.5-VL-7B-Instruct && python analyze.py
-
-cd ../sim && pip install -r requirements.txt
-python sim_scene.py --scenes 100 --out scenes
-python run_sim_pipeline.py --model Qwen/Qwen2.5-VL-7B-Instruct --fixes && python sim_analyze.py
+cd sim && pip install -r requirements.txt
+git clone https://github.com/clarinsi/redi.git ~/redi
+python sim_scene.py --scenes 100 --out scenes_s1 --seed 1
+python run_sim_pipeline.py --model Qwen/Qwen2.5-VL-7B-Instruct --design bih --seed 1 --scenes scenes_s1 \
+    --out sim_results_s1.csv --redi-hr ~/redi/wikitweetweb.hr.tm --redi-sr ~/redi/wikitweetweb.sr.tm
+python sim_analyze.py sim_results_s1.csv
 ```
-Tested with transformers 5.27.1, PyTorch on an NVIDIA L40S (48 GB).
+The pilot and the OCID benchmark have their own READMEs. Everything was run with transformers 5.27.1
+on one NVIDIA L40S.
 
 ## Data and licences
-RoboRefIt (Lu et al., 2023, VL-Grasp) is CC BY 4.0 and is not redistributed here.
-Bosnian commands: machine-drafted, post-edited by a native speaker.
+
+- RoboRefIt (Lu et al., 2023) is CC BY 4.0.
+- OCID (Suchi et al., 2019) is CC BY 4.0.
+- OCID-Ref (Wang et al., 2021) is MIT.
+
+None of the images are copied into this repository; the scripts read them from where you downloaded them.
+REDI is Apache-2.0; `sim/redi3.py` is my Python 3 port of its lexicon part.
+
+I checked the Bosnian translations as a native speaker. Croatian and Serbian are still being checked by
+native speakers of those standards.
 
 ## Author
+
 Džana Kopić
