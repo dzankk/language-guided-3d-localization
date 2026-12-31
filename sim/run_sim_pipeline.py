@@ -53,6 +53,34 @@ def bs_command(tpl, colour, kind):
     return tpl.format(c=c, k=k)
 
 
+# Croatian (ijekavian, Latin): only the words that differ from Bosnian in this vocabulary.
+HR_KIND = dict(BS_KIND, cup="šalicu", bottle="bocu")
+HR_COLOUR = dict(BS_COLOUR, orange="narančastu")
+HR_NOM = dict(NOM, šalicu="šalica", bocu="boca")
+
+
+def hr_command(tpl, colour, kind):
+    c, k = HR_COLOUR[colour], HR_KIND[kind]
+    if tpl.startswith("treba mi"):
+        c, k = c[:-1] + "a", HR_NOM[k]
+    return tpl.format(c=c, k=k)
+
+
+def cyrillic(text):
+    for lat, c in DIGRAPHS.items():
+        text = text.replace(lat, c)
+    return "".join(SINGLE.get(ch, ch) for ch in text)
+
+
+def variants_bih(en, bs, hr):
+    """The three standard languages of Bosnia and Herzegovina, all ijekavian.
+    bs: Bosnian, Latin. hr: Croatian, Latin, Croatian words (šalica, boca, narančasta).
+    sr_cyrl: Serbian as written in BiH, Cyrillic; in this vocabulary its words equal the Bosnian ones,
+    so bs vs sr_cyrl isolates the effect of the script. *_nodiac: diacritics removed."""
+    return {"en": en, "bs": bs, "hr": hr, "sr_cyrl": cyrillic(bs),
+            "bs_nodiac": bs.translate(NODIAC), "hr_nodiac": hr.translate(NODIAC)}
+
+
 def variants(en, bs):
     cyr = bs
     for lat, c in DIGRAPHS.items():
@@ -62,7 +90,7 @@ def variants(en, bs):
     return {"en": en, "bs": bs, "bs_nodiac": bs.translate(NODIAC), "bs_cyrl": cyr, "bs_ekav": ekav}
 
 
-def make_commands(meta, rng):
+def make_commands(meta, rng, design="v1"):
     objs = [o for o in meta["objects"] if o["box"]]
     out = []
     for o in objs:
@@ -70,7 +98,11 @@ def make_commands(meta, rng):
             continue  # only objects with a look-alike: the colour word must do the work
         en_t, bs_t = TEMPLATES[rng.integers(len(TEMPLATES))]
         en = en_t.format(c=o["colour"], k=o["kind"])
-        out.append((o, variants(en, bs_command(bs_t, o["colour"], o["kind"]))))
+        bs = bs_command(bs_t, o["colour"], o["kind"])
+        if design == "bih":
+            out.append((o, variants_bih(en, bs, hr_command(bs_t, o["colour"], o["kind"]))))
+        else:
+            out.append((o, variants(en, bs)))
     return out
 
 
@@ -125,6 +157,11 @@ def main():
     ap.add_argument("--tol_cm", type=float, default=3.0)
     ap.add_argument("--redi", default=None,
                     help="path to a REDI lexicon (e.g. ~/redi/wikitweetweb.hr.tm): adds the fix_redi condition")
+    ap.add_argument("--design", choices=["v1", "bih"], default="v1",
+                    help="v1: pilot conditions; bih: Bosnian, Croatian, Serbian (Cyrillic) x diacritics")
+    ap.add_argument("--redi-hr", default=None, help="REDI Croatian lexicon (wikitweetweb.hr.tm)")
+    ap.add_argument("--redi-sr", default=None, help="REDI Serbian lexicon (wikitweetweb.sr.tm)")
+    ap.add_argument("--seed", type=int, default=0, help="seed for the choice of command templates")
     ap.add_argument("--fixes", action="store_true",
                     help="add fix_hint and fix_restore conditions for the no-diacritics commands")
     args = ap.parse_args()
@@ -135,7 +172,12 @@ def main():
     if args.redi:
         from redi3 import Redi
         redi = Redi(args.redi)
-    rng = np.random.default_rng(0)
+    rng = np.random.default_rng(args.seed)
+    lex = {}
+    for code, path in [("hr", args.redi_hr), ("sr", args.redi_sr)]:
+        if path:
+            from redi3 import Redi
+            lex[code] = Redi(path)
     fields = ["scene", "target", "condition", "command", "model", "raw", "x1", "y1", "x2", "y2",
               "hit_id", "grounded", "err_cm", "success", "seconds", "restored_exact"]
     done = set()
@@ -159,7 +201,14 @@ def main():
         depth, seg = np.load(os.path.join(d, "depth.npy")), np.load(os.path.join(d, "seg.npy"))
         image = Image.open(os.path.join(d, "rgb.png")).convert("RGB")
         K, view, eye, top = meta["intrinsics"], meta["view_matrix"], meta["camera_eye"], meta["table_top_z"]
-        for o, cmds in make_commands(meta, rng):
+        for o, cmds in make_commands(meta, rng, args.design):
+            plan = {}   # condition -> (restorer, reference condition)
+            if args.design == "bih":
+                for lang in ("bs", "hr"):
+                    for code, r in lex.items():
+                        cond = f"{lang}_redi_{code}"
+                        cmds = dict(cmds, **{cond: cmds[f"{lang}_nodiac"]})
+                        plan[cond] = (r, lang)
             if args.fixes:
                 cmds = dict(cmds, fix_hint=cmds["bs_nodiac"], fix_restore=cmds["bs_nodiac"])
             if redi:
@@ -170,7 +219,12 @@ def main():
                     continue
                 t0 = time.time()
                 extra = {}
-                if cond in ("fix_restore", "fix_redi"):
+                if cond in plan:
+                    restorer, ref = plan[cond]
+                    restored = restorer.restore(cmd)
+                    extra["restored_exact"] = int(restored.strip().lower() == cmds[ref].lower())
+                    cmd = restored
+                elif cond in ("fix_restore", "fix_redi"):
                     if cond == "fix_redi":
                         restored = redi.restore(cmd)
                     else:
@@ -206,13 +260,15 @@ def summarize(path):
     for model, m in d.groupby("model"):
         print(f"\nModel: {model}  ({len(m[m.condition == 'en'])} commands, {m.scene.nunique()} scenes)")
         print(f"{'condition':10s} {'grounding':>9s} {'3D success':>10s} {'median err (grounded)':>22s}")
-        for cond in ["en", "bs", "bs_nodiac", "bs_ekav", "bs_cyrl", "fix_hint", "fix_restore", "fix_redi"]:
+        order = ["en", "bs", "hr", "sr_cyrl", "bs_nodiac", "hr_nodiac", "bs_redi_hr", "bs_redi_sr",
+                 "hr_redi_hr", "hr_redi_sr", "bs_ekav", "bs_cyrl", "fix_hint", "fix_restore", "fix_redi"]
+        for cond in [c for c in order if c in set(m.condition)]:
             c = m[m.condition == cond]
             if len(c):
                 g = c[c.grounded == 1]
                 print(f"{cond:11s} {c.grounded.mean():9.0%} {c.success.mean():10.0%} "
                       f"{g.err_cm.median() if len(g) else float('nan'):19.1f} cm")
-        for fx in ["fix_restore", "fix_redi"]:
+        for fx in [c for c in set(m.condition) if "redi" in c or c == "fix_restore"]:
             r = m[m.condition == fx]
             if len(r) and "restored_exact" in r:
                 print(f"{fx}: diacritics restored exactly in {r.restored_exact.mean():.0%} of commands")
