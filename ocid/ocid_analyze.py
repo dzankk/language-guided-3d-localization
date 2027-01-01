@@ -135,18 +135,33 @@ def main(path="ocid_results.csv"):
             print(f"  {c:11s} {(text.loc[m, c] == text.loc[m, ref]).mean():.1%} of {m.sum()}")
 
     if len(syn):
-        print("\nBosnian synonyms vs the main word (acc50, same descriptions; uncorrected)")
+        # A synonym can replace the object the robot should find (target, nominative, first noun
+        # phrase) or the object it is located against (reference, genitive). The nominative form
+        # only appears in the text when the synonym replaced the target.
+        def role(r):
+            return "target" if re.search(rf"(?i)(^|\W){re.escape(r.synonym)}(\W|$)", r.text) else "reference"
         bs = base[base.condition == "bs"].set_index("id")["acc50"]
-        s = syn.assign(main=syn.id.map(bs), scene_path=syn.id.map(info.scene_path)).dropna(subset=["main"])
+        s = syn.assign(main=syn.id.map(bs), scene_path=syn.id.map(info.scene_path),
+                       role=syn.apply(role, axis=1)).dropna(subset=["main"]).rename(columns={"acc50": "syn"})
+        print("\nBosnian synonyms vs the main word (acc50, same descriptions, paired over scenes; uncorrected)")
+        print("  all synonyms pooled:")
+        for r, g in [("target", s[s.role == "target"]), ("reference", s[s.role == "reference"])]:
+            if g.empty:
+                continue
+            diff, lo, hi, pv, lost, won, n = paired(g, "syn", "main", rng)
+            print(f"    {r:9s} n={n:5d}  main {g.main.mean():.1%}  synonym {g.syn.mean():.1%}  "
+                  f"{diff:+6.1%} [{lo:+6.1%}, {hi:+6.1%}]  p={pv:.4f}")
         rows = []
-        for (obj, word), g in s.groupby(["class", "synonym"]):
-            q = g.rename(columns={"acc50": "syn"})
-            diff, lo, hi, pv, lost, won, n = paired(q, "syn", "main", rng)
-            rows.append((obj, word, n, q.main.mean(), q.syn.mean(), diff, lo, hi, pv))
-        out = pd.DataFrame(rows, columns=["OCID class", "synonym", "n", "main", "synonym acc", "diff",
-                                          "lo", "hi", "p"]).sort_values("diff")
+        for (word, r), g in s.groupby(["synonym", "role"]):
+            if len(g) < 10:
+                continue
+            diff, lo, hi, pv, lost, won, n = paired(g, "syn", "main", rng)
+            rows.append((word, r, n, g.main.mean(), g.syn.mean(), diff, lo, hi, pv))
+        out = pd.DataFrame(rows, columns=["synonym", "replaces", "n", "main", "synonym acc", "diff",
+                                          "lo", "hi", "p"]).sort_values(["replaces", "diff"])
         for col in ["main", "synonym acc", "diff", "lo", "hi"]:
             out[col] = (out[col] * 100).round(1)
+        print("  per synonym (at least 10 descriptions):")
         print(out.round({"p": 4}).to_string(index=False))
 
 
